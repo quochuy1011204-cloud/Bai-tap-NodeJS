@@ -1,0 +1,51 @@
+
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    title= title
+    link(rel="stylesheet" href="/style.css")
+  body
+    header.header
+      a.logo(href="/")
+        | STUDY
+        span POINT
+      span.header-label KẾT QUẢ HỌC TẬP
+
+    main.container.result-container
+      if errorMessage
+        .result-card
+          .tag THÔNG BÁO
+          h1 Không tìm thấy trang
+          p= errorMessage
+          a.back-link(href="/") ← Quay lại trang chủ
+      else
+        .result-card
+          .tag KẾT QUẢ ĐÃ TÍNH
+          h1 Hoàn thành!
+          p.student-name= name
+
+          .average-box
+            span ĐIỂM TRUNG BÌNH
+            strong= average
+            small / 10
+
+          .result-details
+            .detail
+              span Điểm thường xuyên
+              strong= regular
+            .detail
+              span Điểm giữa kỳ
+              strong= midterm
+            .detail
+              span Điểm cuối kỳ
+              strong= final
+
+          .rank-box
+            span Xếp loại học tập
+            strong= rank
+
+          a.back-link(href="/") ← Tính điểm mới
+
+    footer © 2026 STUDYPOINT · Hệ thống tính điểm học tập

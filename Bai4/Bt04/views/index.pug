@@ -1,0 +1,57 @@
+
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    title= title
+    link(rel="stylesheet" href="/style.css")
+  body
+    header.header
+      a.logo(href="/")
+        | STUDY
+        span POINT
+      span.header-label STUDENT PORTAL
+
+    main.container
+      .intro
+        .tag HỆ THỐNG HỌC TẬP
+        h1 Tính điểm học tập
+        p Nhập thông tin và điểm số để xem kết quả học tập của bạn.
+
+      if error
+        .alert= error
+
+      form.score-form(action="/result" method="POST")
+        .form-title
+          h2 Thông tin sinh viên
+          p Vui lòng điền đầy đủ thông tin bên dưới.
+
+        label(for="name") Họ và tên
+        input#name(type="text" name="name" placeholder="Nhập họ tên của bạn" required)
+
+        .score-heading
+          h2 Bảng điểm
+          span Thang điểm 10
+
+        .score-grid
+          .field
+            label(for="regular") Điểm thường xuyên
+            input#regular(type="number" name="regular" min="0" max="10" step="0.1" placeholder="0 - 10" required)
+            small Trọng số 20%
+
+          .field
+            label(for="midterm") Điểm giữa kỳ
+            input#midterm(type="number" name="midterm" min="0" max="10" step="0.1" placeholder="0 - 10" required)
+            small Trọng số 30%
+
+          .field
+            label(for="final") Điểm cuối kỳ
+            input#final(type="number" name="final" min="0" max="10" step="0.1" placeholder="0 - 10" required)
+            small Trọng số 50%
+
+        button(type="submit") TÍNH KẾT QUẢ →
+
+        p.note Điểm trung bình được tính theo trọng số của từng cột điểm.
+
+    footer © 2026 STUDYPOINT · Hệ thống tính điểm học tập
