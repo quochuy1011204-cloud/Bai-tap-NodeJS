@@ -1,0 +1,25 @@
+
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    title= title
+    link(rel="stylesheet" href="/style.css")
+  body
+    header.header
+      .header-inner
+        a.logo(href="/")
+          span BOOK
+          | SPACE
+        nav.nav
+          a(href="/") Trang chủ
+          a(href="/books/add") Thêm sách
+
+    main.container
+      block content
+
+    footer.footer
+      p BOOKSPACE © 2026
+      small Hệ thống quản lý thư viện
+

@@ -1,0 +1,41 @@
+
+extends layout
+
+block content
+  .form-page
+    a.back-link(href="/") ← Quay lại danh sách
+
+    .form-card
+      .form-heading
+        span.tag BOOKSPACE
+        h1= book ? 'Cập nhật thông tin sách' : 'Thêm sách mới'
+        p Điền đầy đủ thông tin bên dưới.
+
+      if error
+        .error-message= error
+
+      form.book-form(action=action method="POST")
+        .form-group
+          label(for="name") Tên sách
+          input#name(type="text" name="name" placeholder="Nhập tên sách" value=book ? book.name : '' required)
+
+        .form-group
+          label(for="author") Tác giả
+          input#author(type="text" name="author" placeholder="Nhập tên tác giả" value=book ? book.author : '' required)
+
+        .form-group
+          label(for="category") Thể loại
+          input#category(type="text" name="category" placeholder="Ví dụ: Văn học, Công nghệ..." value=book ? book.category : '' required)
+
+        .form-row
+          .form-group
+            label(for="year") Năm xuất bản
+            input#year(type="number" name="year" placeholder="2024" value=book ? book.year : '' min="1000" required)
+
+          .form-group
+            label(for="quantity") Số lượng
+            input#quantity(type="number" name="quantity" placeholder="10" value=book ? book.quantity : '' min="0" required)
+
+        .form-actions
+          a.cancel-btn(href="/") Hủy bỏ
+          button.add-btn(type="submit")= book ? 'Lưu thay đổi' : 'Thêm sách'

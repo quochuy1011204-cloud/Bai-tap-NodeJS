@@ -1,0 +1,36 @@
+
+extends layout
+
+block content
+  .detail-page
+    a.back-link(href="/") ← Quay lại danh sách
+
+    .detail-card
+      .detail-cover
+        span BOOK
+        strong SPACE
+        small THƯ VIỆN TRI THỨC
+
+      .detail-info
+        span.tag CHI TIẾT SÁCH
+        h1= book.name
+        p.detail-author Tác giả: #{book.author}
+
+        .detail-grid
+          .detail-item
+            span Mã sách
+            strong= 'BK' + String(book.id).padStart(3, '0')
+          .detail-item
+            span Thể loại
+            strong= book.category
+          .detail-item
+            span Năm xuất bản
+            strong= book.year
+          .detail-item
+            span Số lượng còn
+            strong= book.quantity + ' quyển'
+
+        .detail-actions
+          a.add-btn(href=`/books/edit/${book.id}`) Chỉnh sửa sách
+          form(action=`/books/delete/${book.id}` method="POST" onsubmit="return confirm('Bạn có chắc muốn xóa sách này?')")
+            button.delete-btn(type="submit") Xóa sách

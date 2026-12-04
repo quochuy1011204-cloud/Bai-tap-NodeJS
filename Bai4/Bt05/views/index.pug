@@ -1,0 +1,62 @@
+
+extends layout
+
+block content
+  .page-heading
+    .heading-text
+      span.tag KHÔNG GIAN TRI THỨC
+      h1 Quản lý thư viện
+      p Khám phá và quản lý bộ sưu tập sách của bạn.
+    a.add-btn(href="/books/add") + Thêm sách mới
+
+  .stats
+    .stat-card
+      span Tổng đầu sách
+      strong= books.length
+      small Quyển sách
+    .stat-card
+      span Trạng thái
+      strong Đang hoạt động
+      small Hệ thống thư viện
+
+  .book-section
+    .section-top
+      div
+        h2 Danh sách sách
+        p Các đầu sách hiện có trong thư viện
+      form.search-form(action="/" method="GET")
+        input(type="text" name="search" placeholder="Tìm tên sách..." value=keyword)
+        button(type="submit") Tìm kiếm
+
+    if books.length
+      .table-wrap
+        table
+          thead
+            tr
+              th Mã sách
+              th Tên sách
+              th Tác giả
+              th Thể loại
+              th Năm XB
+              th Số lượng
+              th Thao tác
+          tbody
+            each book in books
+              tr
+                td.book-id= 'BK' + String(book.id).padStart(3, '0')
+                td.book-name= book.name
+                td= book.author
+                td
+                  span.category= book.category
+                td= book.year
+                td= book.quantity
+                td.actions
+                  a.view(href=`/books/${book.id}`) Xem
+                  a.edit(href=`/books/edit/${book.id}`) Sửa
+                  form.delete-form(action=`/books/delete/${book.id}` method="POST" onsubmit="return confirm('Bạn có chắc muốn xóa sách này?')")
+                    button.delete-btn(type="submit") Xóa
+    else
+      .empty
+        h3 Không tìm thấy sách
+        p Thử tìm kiếm bằng tên sách khác nhé.
+        a(href="/") Xem tất cả sách
