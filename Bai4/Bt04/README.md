@@ -127,6 +127,7 @@ Truy cập đường link Render cung cấp để kiểm tra ứng dụng.
 
 Link: Dán đường link Render sau khi triển khai thành công tại đây.
 
-Ảnh 5: Ứng dụng chạy trên Free Host
+https://bai-tap-nodejs.onrender.com
+
 
 
