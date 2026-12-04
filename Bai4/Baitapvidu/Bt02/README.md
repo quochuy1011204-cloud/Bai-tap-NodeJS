@@ -47,25 +47,20 @@ http://localhost:3000/products
 ## 5. Hình ảnh kết quả
 
 ### Giao diện danh sách sản phẩm
-![Danh sách sản phẩm](images/products.png)
+<img width="1480" height="757" alt="image" src="https://github.com/user-attachments/assets/82dd5392-3fbf-4b75-be31-427bd3069b38" />
+
 
 ### Giao diện chi tiết sản phẩm
-![Chi tiết sản phẩm](images/detail.png)
+<img width="1414" height="635" alt="image" src="https://github.com/user-attachments/assets/f7515451-6a18-41d4-acfd-dc2dc6825b6b" />
+
 
 ### Kết quả tìm kiếm
-![Tìm kiếm](images/search.png)
+<img width="1533" height="699" alt="image" src="https://github.com/user-attachments/assets/d6ff26fc-c9b8-4ece-ad67-f8887344e073" />
 
-### Kết quả lọc giá
-![Lọc giá](images/filter.png)
+
 
 ### Kết quả mua hàng
-![Mua hàng](images/buy.png)
+<img width="1056" height="667" alt="image" src="https://github.com/user-attachments/assets/f88fedc3-3424-4200-ab61-e02a3da26b7a" />
 
-## 6. Triển khai trên Free Host
 
-- Nền tảng triển khai: [Ghi tên nền tảng]
-- Link ứng dụng: [Dán đường dẫn sau khi triển khai thành công]
 
-## 7. Kết luận
-
-Qua bài thực hành, em đã hiểu cách sử dụng Express để tạo các route, xử lý dữ liệu sản phẩm, tìm kiếm, lọc giá và hiển thị nội dung trên trình duyệt.
