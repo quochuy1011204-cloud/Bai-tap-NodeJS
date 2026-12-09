@@ -84,6 +84,9 @@ npm run dev
 ```text
 http://localhost:3000
 ```
+ link ứng dụng đã triển khai thành công.
+ 
+  https://bai-tap-nodejs-2.onrender.com
 
 ## 7. Kết quả kiểm thử Postman
 
